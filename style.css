@@ -32,22 +32,10 @@
 }
 
 /* ── Dark ──────────────────────────────────────────────────────────────
-   No stored choice follows the system. The toggle writes an explicit
-   choice, and that choice wins in both directions. Same roles, same
-   contrast discipline: the accent lightens so it still carries action. */
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#100F0D;
-    --ink:#F2F1EC;
-    --ink-2:#A3A199;
-    --rule:#33322C;
-    --rule-2:#1E1D19;
-    --accent:#8AA0FF;
-    --accent-deep:#A8B6FF;
-    --on-accent:#0B0B09;
-    --thumb:#4A4942;
-  }
-}
+   Light is the default for everyone, whatever their device is set to.
+   Dark applies only when the visitor asks for it with the toggle, and
+   that choice is remembered. Same roles, same contrast discipline: the
+   accent lightens so it still carries action. */
 :root[data-theme="dark"]{
   --paper:#100F0D;
   --ink:#F2F1EC;
@@ -371,10 +359,6 @@ h1,h2,h3{
 /* show the icon for the mode the button will switch you TO */
 .i-sun{display:none}
 .i-moon{display:block}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .i-moon{display:none}
-  :root:not([data-theme="light"]) .i-sun{display:block}
-}
 :root[data-theme="dark"] .i-moon{display:none}
 :root[data-theme="dark"] .i-sun{display:block}
 :root[data-theme="light"] .i-moon{display:block}

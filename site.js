@@ -8,12 +8,11 @@
      if the visitor changes their OS setting while the page is open. */
 
   var root = document.documentElement;
-  var mql = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
 
+  /* Light unless the visitor has asked for dark. The device setting is
+     deliberately not consulted: everyone gets the same first impression. */
   function resolved() {
-    var set = root.dataset.theme;
-    if (set === 'dark' || set === 'light') return set;
-    return mql && mql.matches ? 'dark' : 'light';
+    return root.dataset.theme === 'dark' ? 'dark' : 'light';
   }
 
   function paintChrome() {
@@ -25,7 +24,7 @@
     var btn = document.querySelector('.theme-toggle');
     if (btn) {
       var goingDark = resolved() === 'light';
-      btn.setAttribute('aria-label', goingDark ? 'Ganti ke mode gelap' : 'Ganti ke mode terang');
+      btn.setAttribute('aria-label', goingDark ? 'Switch to dark mode' : 'Switch to light mode');
       btn.setAttribute('aria-pressed', resolved() === 'dark' ? 'true' : 'false');
     }
   }
@@ -37,11 +36,6 @@
       root.dataset.theme = next;
       try { localStorage.setItem('theme', next); } catch (e) {}
       paintChrome();
-    });
-  }
-  if (mql && mql.addEventListener) {
-    mql.addEventListener('change', function () {
-      if (!root.dataset.theme) paintChrome();
     });
   }
   paintChrome();
@@ -203,11 +197,11 @@
 
     iframe.addEventListener('load', live);
     iframe.addEventListener('error', function () {
-      note('Pratinjau butuh koneksi. Ketuk untuk membuka langsung.');
+      note('Preview needs a connection. Tap to open it directly.');
     });
     /* these only change the wording; load can still win at any point */
-    setTimeout(function () { note('Masih memuat…'); }, 6000);
-    setTimeout(function () { note('Agak lama. Ketuk untuk membuka langsung.'); }, 25000);
+    setTimeout(function () { note('Still loading…'); }, 6000);
+    setTimeout(function () { note('Taking a while. Tap to open it directly.'); }, 25000);
 
     stage.querySelector('.frame-wrap').appendChild(iframe);
     fit(stage);
