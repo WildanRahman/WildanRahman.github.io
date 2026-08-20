@@ -1,0 +1,453 @@
+/* ── Fonts ─────────────────────────────────────────────────────────── */
+@font-face{
+  font-family:'Archivo';
+  src:url('fonts/archivo-latin.woff2') format('woff2-variations');
+  font-weight:400 800;
+  /* no width axis: the served file does not carry a usable one */
+  font-display:swap;
+}
+
+/* ── Tokens ────────────────────────────────────────────────────────── */
+:root{
+  --paper:#FCFCFA;
+  --ink:#111110;
+  --ink-2:#56564E;
+  --rule:#DEDDD5;
+  --rule-2:#EFEEE8;
+  --accent:#1B2FD8;
+  --accent-deep:#1424A8;
+  --on-accent:#FCFCFA;
+  --shell:clamp(1.25rem,5vw,5.5rem);
+  --max:84rem;
+
+  /* one type ladder, ~1.28 between steps */
+  --t-micro:.8125rem;   /* 13 */
+  --t-small:1.0625rem;  /* 17 — also body */
+  --t-mid:1.375rem;     /* 22 */
+  --t-lead:1.75rem;     /* 28 */
+  --step:clamp(4.5rem,11vw,9rem);      /* space above a section heading  */
+  --step-in:clamp(1.5rem,3vw,2.25rem);  /* space below a section heading */
+  --ease:cubic-bezier(.16,1,.3,1);
+  --thumb:#B9B8AF;
+}
+
+/* ── Dark ──────────────────────────────────────────────────────────────
+   No stored choice follows the system. The toggle writes an explicit
+   choice, and that choice wins in both directions. Same roles, same
+   contrast discipline: the accent lightens so it still carries action. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#100F0D;
+    --ink:#F2F1EC;
+    --ink-2:#A3A199;
+    --rule:#33322C;
+    --rule-2:#1E1D19;
+    --accent:#8AA0FF;
+    --accent-deep:#A8B6FF;
+    --on-accent:#0B0B09;
+    --thumb:#4A4942;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#100F0D;
+  --ink:#F2F1EC;
+  --ink-2:#A3A199;
+  --rule:#33322C;
+  --rule-2:#1E1D19;
+  --accent:#8AA0FF;
+  --accent-deep:#A8B6FF;
+  --on-accent:#0B0B09;
+  --thumb:#4A4942;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+img,svg,iframe{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0}
+
+/* ── Browser surfaces ──────────────────────────────────────────────── */
+::selection{background:var(--accent);color:var(--on-accent)}
+html{scrollbar-color:var(--ink-2) var(--rule-2);accent-color:var(--accent);caret-color:var(--accent)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--rule-2)}
+::-webkit-scrollbar-thumb{background:var(--thumb);border:3px solid var(--rule-2);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--ink-2)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ── Base ──────────────────────────────────────────────────────────── */
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Archivo',system-ui,sans-serif;
+  font-size:clamp(1rem,.97rem + .18vw,var(--t-small));
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  font-kerning:normal;
+  overflow-x:hidden;
+}
+.shell{max-width:var(--max);margin-inline:auto;padding-inline:var(--shell)}
+
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:.22em;text-decoration-thickness:from-font;transition:color .16s ease,text-decoration-color .16s ease}
+a:hover{color:var(--accent);text-decoration-color:currentColor}
+
+h1,h2,h3{
+  font-weight:700;
+  line-height:.92;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.lede{max-width:34ch;text-wrap:pretty}
+
+.rule{border:0;border-top:1px solid var(--rule);margin:0}
+
+/* ── Header ────────────────────────────────────────────────────────── */
+.masthead{
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;
+  padding-block:clamp(1.5rem,3vw,2.25rem);
+  /* stays put while you scroll; opaque so nothing reads through it */
+  position:sticky;top:0;z-index:15;
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+}
+/* an in-page jump must not land under the sticky bar */
+[id]{scroll-margin-top:7rem}
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+.wordmark{
+  font-weight:700;letter-spacing:-.03em;font-size:var(--t-small);
+  text-decoration:none;
+  padding-block:.6rem;margin-block:-.6rem;   /* 44px hit area, same optics */
+}
+.mast-nav{display:flex;align-items:center;gap:clamp(1.25rem,3vw,2.5rem)}
+.mast-nav a{
+  font-size:var(--t-small);color:var(--ink-2);text-decoration:none;
+  padding:.6rem .4rem;margin:-.6rem -.4rem;   /* 44px hit area, same optics */
+}
+.mast-nav a:hover{color:var(--accent)}
+
+/* ── Hero ──────────────────────────────────────────────────────────── */
+.hero{padding-block:clamp(3.5rem,11vw,9rem) clamp(3rem,7vw,6rem)}
+.hero h1{
+  font-size:clamp(2.75rem,10.5vw,6rem);
+  font-weight:800;
+  letter-spacing:-.045em;
+}
+.hero h1 .trade{
+  display:block;
+  font-weight:400;
+  letter-spacing:-.03em;
+  color:var(--ink-2);
+  font-size:clamp(1.5rem,5.2vw,3rem);
+  margin-top:clamp(.5rem,1.4vw,1rem);
+  line-height:1.02;
+}
+.hero .lede{
+  margin-top:clamp(2rem,4.5vw,3rem);
+  font-size:clamp(1.1875rem,1rem + .95vw,var(--t-lead));
+  line-height:1.36;
+  letter-spacing:-.017em;
+  max-width:26ch;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:clamp(2rem,4vw,2.75rem)}
+
+/* ── Buttons ───────────────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.85rem 1.35rem;
+  font-size:var(--t-small);font-weight:600;letter-spacing:-.012em;
+  text-decoration:none;border-radius:2px;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
+}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-deep);color:var(--on-accent)}
+.btn-ghost{border:1px solid var(--rule);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ── Section heads ─────────────────────────────────────────────────── */
+.sec{padding-block:0}
+.sec-head{margin-top:var(--step);margin-bottom:var(--step-in)}
+.sec-head h2{font-size:clamp(1.75rem,4vw,2.5rem)}
+
+/* ── Work ──────────────────────────────────────────────────────────── */
+.project{padding-block:clamp(2.5rem,6vw,4.5rem) 0}
+.project + .project{margin-top:clamp(4rem,9vw,7.5rem);border-top:1px solid var(--rule);}
+.project-head{
+  display:grid;gap:clamp(1rem,2.5vw,2rem);
+  grid-template-columns:1fr;
+  align-items:end;
+  margin-bottom:clamp(2rem,4.5vw,3.25rem);
+}
+@media (min-width:52rem){ .project-head{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)} }
+.project-head h3{font-size:clamp(2rem,6.5vw,3.75rem);letter-spacing:-.042em}
+.project-what{font-size:clamp(1.0625rem,1rem + .5vw,var(--t-mid));color:var(--ink-2);text-wrap:pretty;max-width:46ch}
+.project-link{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-weight:600;color:var(--accent);text-decoration:none;
+  margin-top:.45rem;padding-block:.6rem;      /* 44px hit area, same optics */
+  letter-spacing:-.012em;
+}
+.project-link svg{width:.85em;height:.85em;transition:transform .2s var(--ease)}
+.project-link:hover svg{transform:translate(2px,-2px)}
+
+/* live frames — the whole exhibit is the link */
+.stage{
+  display:block;
+  position:relative;
+  background:var(--rule-2);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  overflow:hidden;
+  text-decoration:none;
+  color:inherit;
+  transition:border-color .18s ease;
+}
+.stage:hover,.stage:focus-visible{border-color:var(--ink)}
+.stage-open{
+  position:absolute;z-index:2;right:.75rem;bottom:.75rem;
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.5rem .8rem;border-radius:2px;
+  background:var(--ink);color:var(--paper);
+  font-size:var(--t-micro);font-weight:600;letter-spacing:-.01em;
+  opacity:0;transform:translateY(4px);
+  transition:opacity .18s ease,transform .18s var(--ease);
+}
+.stage-open svg{width:.9em;height:.9em}
+.stage:hover .stage-open,.stage:focus-visible .stage-open{opacity:1;transform:none}
+.stage-desk{aspect-ratio:1280/620}
+.frame-wrap{position:absolute;inset:0;overflow:hidden}
+.frame-wrap iframe{
+  position:absolute;top:0;left:0;border:0;
+  /* must beat the reset's iframe{max-width:100%}, or the frame is clamped to
+     the box, renders the site's phone layout, and is then scaled down again */
+  max-width:none;
+  transform-origin:0 0;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .7s var(--ease);
+}
+.stage.is-live .frame-wrap iframe{opacity:1}
+.stage-desk iframe{width:1280px;height:620px}
+
+/* Resting state, and the only state a visitor without JS ever sees:
+   a legible standing invitation, never a spinner that never resolves. */
+.stage-note{
+  position:absolute;inset:0;display:grid;place-content:center;gap:.4rem;
+  padding:1.5rem;text-align:center;color:var(--ink-2);font-size:var(--t-small);
+  transition:opacity .4s ease;
+}
+.stage.is-live .stage-note{opacity:0}
+.stage-note b{display:block;color:var(--ink);font-weight:600;font-size:var(--t-mid);letter-spacing:-.022em}
+
+.shots{display:block}
+/* On a narrow screen a 1280px page scales down hard, so give the frame a
+   taller crop there: less letterbox, more of the site actually visible. */
+@media (max-width:52rem){
+  .stage-desk{aspect-ratio:1280/1000}
+  .stage-desk iframe{height:1000px}
+}
+
+.frame-cap{
+  display:flex;justify-content:space-between;gap:1rem;
+  margin-top:.7rem;font-size:var(--t-micro);color:var(--ink-2);
+  letter-spacing:.01em;
+}
+
+/* fact list under each project */
+.facts{
+  margin-top:clamp(2rem,4vw,3rem);
+  display:grid;gap:0;
+  grid-template-columns:1fr;
+  border-top:1px solid var(--rule);
+}
+@media (min-width:44rem){ .facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,5vw,4rem)} }
+.facts li{
+  display:flex;gap:1rem;align-items:baseline;
+  padding-block:.9rem;border-bottom:1px solid var(--rule-2);
+  font-size:var(--t-small);
+}
+.facts .k{flex:none;width:9.5rem;color:var(--ink-2);letter-spacing:.01em}
+.facts .v{text-wrap:pretty}
+/* Below the two-column break the fixed key column strangles the value,
+   so the pair stacks instead of sharing a 375px line. */
+@media (max-width:32rem){
+  .facts li{flex-direction:column;gap:.15rem}
+  .facts .k{width:auto;font-size:var(--t-micro);text-transform:uppercase;letter-spacing:.06em}
+}
+
+/* ── Capability list ───────────────────────────────────────────────── */
+.caps{border-top:1px solid var(--rule)}
+.caps li{
+  display:grid;gap:.35rem 2.5rem;
+  grid-template-columns:1fr;
+  /* Deliberately tight against the generous work section above it. */
+  padding-block:clamp(1.05rem,1.7vw,1.35rem);
+  border-bottom:1px solid var(--rule-2);
+}
+@media (min-width:44rem){ .caps li{grid-template-columns:minmax(0,15rem) minmax(0,1fr);align-items:baseline} }
+.caps h3{font-size:var(--t-mid);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.caps p{color:var(--ink-2);max-width:56ch;text-wrap:pretty}
+
+/* ── Contact ───────────────────────────────────────────────────────── */
+.contact{
+  margin-top:var(--step);
+  padding-block:clamp(3.5rem,8vw,6.5rem) clamp(3rem,6vw,5rem);
+  border-top:1px solid var(--ink);
+}
+.contact h2{font-size:clamp(2.25rem,8vw,4.5rem);letter-spacing:-.045em}
+.contact .lede{margin-top:1.25rem;color:var(--ink-2);font-size:clamp(1.0625rem,1rem + .5vw,var(--t-mid));max-width:38ch}
+.channels{margin-top:clamp(2.5rem,5vw,3.5rem);border-top:1px solid var(--rule)}
+.channels a{
+  display:flex;align-items:center;gap:1rem;
+  padding-block:clamp(1.1rem,2.2vw,1.5rem);
+  border-bottom:1px solid var(--rule);
+  text-decoration:none;
+  font-size:clamp(1.0625rem,1rem + .45vw,var(--t-mid));
+  font-weight:600;letter-spacing:-.022em;
+}
+.channels svg{width:1.35rem;height:1.35rem;flex:none;color:var(--ink-2);transition:color .16s ease}
+.channels a:hover svg{color:var(--accent)}
+.channels .ch-label{flex:1;min-width:0;overflow-wrap:anywhere}
+.channels .ch-go{flex:none;width:1rem;height:1rem;color:var(--rule);transition:transform .2s var(--ease),color .16s ease}
+.channels a:hover .ch-go{color:var(--accent);transform:translate(2px,-2px)}
+
+.colophon{
+  display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;
+  padding-block:2rem 6rem;   /* clears the fixed dock */
+  font-size:var(--t-micro);color:var(--ink-2);
+}
+@media (min-width:52rem){ .colophon{padding-bottom:3rem} }   /* no dock here */
+
+/* ── Mobile action bar ─────────────────────────────────────────────── */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--paper);border-top:1px solid var(--rule);
+  padding:.55rem .75rem calc(.55rem + env(safe-area-inset-bottom));
+  gap:.55rem;
+}
+.dock a{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.8rem;border-radius:2px;font-weight:600;font-size:var(--t-small);text-decoration:none;
+}
+.dock svg{width:1.1em;height:1.1em}
+.dock .d-wa{background:var(--accent);color:var(--on-accent)}
+.dock .d-mail{border:1px solid var(--rule)}
+@media (min-width:52rem){ .dock{display:none} }
+
+/* ── Motion ────────────────────────────────────────────────────────── */
+/* Only hide for the reveal when JS is actually running, so the work
+   section can never be left invisible by a script that never arrives. */
+.js .rise{opacity:0;transform:translateY(14px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.js .rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .js .rise{opacity:1;transform:none}
+  .stage .frame-wrap iframe{transition:none}
+}
+
+/* ── About page ────────────────────────────────────────────────────── */
+.prose{
+  max-width:62ch;text-wrap:pretty;
+  font-size:clamp(1.0625rem,1rem + .5vw,var(--t-mid));
+  line-height:1.5;color:var(--ink-2);
+}
+.prose + .facts,.prose + .caps{margin-top:clamp(2rem,4vw,3rem)}
+.caps + .project-link{margin-top:clamp(1.5rem,3vw,2.25rem)}
+.hero-about .lede{max-width:36ch}
+.mast-nav a[aria-current="page"]{color:var(--ink)}
+
+/* ── Theme toggle ──────────────────────────────────────────────────── */
+.theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:2.75rem;height:2.75rem;margin-block:-.75rem;margin-inline:-.6rem;
+  border-radius:2px;color:var(--ink-2);cursor:pointer;
+  transition:color .16s ease;
+}
+.theme-toggle:hover{color:var(--accent)}
+.theme-toggle svg{width:1.15rem;height:1.15rem}
+/* show the icon for the mode the button will switch you TO */
+.i-sun{display:none}
+.i-moon{display:block}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .i-moon{display:none}
+  :root:not([data-theme="light"]) .i-sun{display:block}
+}
+:root[data-theme="dark"] .i-moon{display:none}
+:root[data-theme="dark"] .i-sun{display:block}
+:root[data-theme="light"] .i-moon{display:block}
+:root[data-theme="light"] .i-sun{display:none}
+.name-note{
+  margin-top:clamp(1.1rem,2.2vw,1.6rem);
+  font-size:var(--t-small);color:var(--ink-2);max-width:42ch;
+}
+
+/* ── Nav underline ─────────────────────────────────────────────────────
+   One line marks where you are. It slides between items as you scroll,
+   and — where the browser supports cross-document view transitions —
+   carries its position across a page change instead of blinking. */
+@view-transition{ navigation:auto }
+
+.mast-nav{position:relative}
+.nav-underline{
+  position:absolute;left:0;bottom:-.55rem;
+  height:2px;width:0;
+  background:var(--accent);
+  border-radius:1px;
+  opacity:0;
+  pointer-events:none;
+  transform:translateX(0);
+  transition:transform .38s var(--ease),width .38s var(--ease),opacity .22s ease;
+}
+.mast-nav a.is-here,.mast-nav a[aria-current="page"]{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){
+  .nav-underline{transition:opacity .22s ease}
+}
+
+
+/* ── Page transition ───────────────────────────────────────────────────
+   Moving between pages slides the new one in from the side instead of
+   cross-fading. Direction is stamped on <html> before the animation
+   starts: About arrives from the right, Work comes back from the left. */
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root),
+  ::view-transition-new(root){
+    animation-duration:.42s;
+    animation-timing-function:var(--ease);
+    animation-fill-mode:both;
+    mix-blend-mode:normal;
+  }
+  /* the arriving page travels over the one it replaces */
+  ::view-transition-new(root){z-index:2}
+  ::view-transition-old(root){z-index:1}
+
+  :root[data-vt="forward"]::view-transition-new(root){animation-name:page-in-right}
+  :root[data-vt="forward"]::view-transition-old(root){animation-name:page-out-left}
+  :root[data-vt="back"]::view-transition-new(root){animation-name:page-in-left}
+  :root[data-vt="back"]::view-transition-old(root){animation-name:page-out-right}
+}
+@keyframes page-in-right{from{transform:translateX(100%)}}
+@keyframes page-out-left{to{transform:translateX(-20%);opacity:.5}}
+@keyframes page-in-left{from{transform:translateX(-100%)}}
+@keyframes page-out-right{to{transform:translateX(20%);opacity:.5}}
+
+/* ── Header action ─────────────────────────────────────────────────────
+   Desktop has no fixed dock, so with a one-item nav the only route to
+   contact was scrolling to the bottom. This keeps it one click away
+   without putting section links back in the nav. */
+.nav-cta{display:none}
+@media (min-width:52rem){
+  /* .mast-nav a also sets padding, so this has to outrank it or the
+     button ends up cramped enough to wrap its own label */
+  .mast-nav .nav-cta{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:2.75rem;padding:.5rem 1.05rem;margin:0;
+    border:1px solid var(--rule);border-radius:2px;
+    font-size:var(--t-small);font-weight:600;letter-spacing:-.012em;
+    color:var(--ink);text-decoration:none;white-space:nowrap;
+    transition:border-color .16s ease,color .16s ease;
+  }
+  .mast-nav .nav-cta:hover{border-color:var(--ink);color:var(--ink)}
+}

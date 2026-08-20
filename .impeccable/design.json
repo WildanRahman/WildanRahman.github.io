@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-19T00:00:00Z",
+  "title": "Design System: Wildan Rahman",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#FCFCFA",
+        "tonalRamp": ["oklch(20% 0.004 100)", "oklch(31% 0.004 100)", "oklch(42% 0.004 100)", "oklch(53% 0.004 100)", "oklch(64% 0.004 100)", "oklch(75% 0.004 100)", "oklch(87% 0.004 100)", "oklch(99% 0.004 100)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Near-Black Ink",
+        "canonical": "#111110",
+        "tonalRamp": ["oklch(15% 0.004 100)", "oklch(26% 0.004 100)", "oklch(37% 0.004 100)", "oklch(48% 0.004 100)", "oklch(59% 0.004 100)", "oklch(70% 0.004 100)", "oklch(82% 0.004 100)", "oklch(95% 0.004 100)"]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#56564E",
+        "tonalRamp": ["oklch(15% 0.011 100)", "oklch(26% 0.011 100)", "oklch(37% 0.011 100)", "oklch(48% 0.011 100)", "oklch(59% 0.011 100)", "oklch(70% 0.011 100)", "oklch(82% 0.011 100)", "oklch(95% 0.011 100)"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#DEDDD5",
+        "tonalRamp": ["oklch(15% 0.008 100)", "oklch(26% 0.008 100)", "oklch(37% 0.008 100)", "oklch(48% 0.008 100)", "oklch(59% 0.008 100)", "oklch(70% 0.008 100)", "oklch(82% 0.008 100)", "oklch(95% 0.008 100)"]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Hairline Faint",
+        "canonical": "#EFEEE8",
+        "tonalRamp": ["oklch(15% 0.006 100)", "oklch(26% 0.006 100)", "oklch(37% 0.006 100)", "oklch(48% 0.006 100)", "oklch(59% 0.006 100)", "oklch(70% 0.006 100)", "oklch(82% 0.006 100)", "oklch(95% 0.006 100)"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Hard Ultramarine",
+        "canonical": "#1B2FD8",
+        "tonalRamp": ["oklch(15% 0.22 265)", "oklch(26% 0.22 265)", "oklch(37% 0.22 265)", "oklch(48% 0.22 265)", "oklch(59% 0.20 265)", "oklch(70% 0.16 265)", "oklch(82% 0.10 265)", "oklch(95% 0.04 265)"]
+      },
+      "accent-deep": {
+        "role": "primary",
+        "displayName": "Ultramarine Deep",
+        "canonical": "#1424A8",
+        "tonalRamp": ["oklch(15% 0.19 265)", "oklch(26% 0.19 265)", "oklch(37% 0.19 265)", "oklch(48% 0.18 265)", "oklch(59% 0.16 265)", "oklch(70% 0.13 265)", "oklch(82% 0.08 265)", "oklch(95% 0.03 265)"]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "Paper on Accent",
+        "canonical": "#FCFCFA",
+        "tonalRamp": ["oklch(20% 0.004 100)", "oklch(31% 0.004 100)", "oklch(42% 0.004 100)", "oklch(53% 0.004 100)", "oklch(64% 0.004 100)", "oklch(75% 0.004 100)", "oklch(87% 0.004 100)", "oklch(99% 0.004 100)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name, once, at the top of the page. Rendered 96px at 1440. Weight 800 is used nowhere else." },
+      "headline": { "displayName": "Headline", "purpose": "Project names and the closing contact call. Rendered 60px and 72px at 1440." },
+      "title": { "displayName": "Title", "purpose": "Section headings. Rendered 40px at 1440, always preceded by the 144px step." },
+      "lead": { "displayName": "Lead", "purpose": "The hero proposition at 26ch and the contact lead at 38ch. Rendered 28px at 1440." },
+      "body": { "displayName": "Body", "purpose": "Descriptions, fact values, capability copy. Rendered 17px at 1440; measures capped 34-56ch." },
+      "label": { "displayName": "Label", "purpose": "Frame captions, fact keys, colophon. 13px, the only positive tracking in the system." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "The single authored ease. Chip reveal, arrow nudge, frame fade-in, rise reveal." },
+      { "name": "state", "value": "160ms ease", "purpose": "Colour and border-colour state changes on links, buttons and icons." },
+      { "name": "border-state", "value": "180ms ease", "purpose": "Live-frame border going hairline to ink on hover or focus." },
+      { "name": "frame-in", "value": "700ms cubic-bezier(.16,1,.3,1)", "purpose": "A loaded live frame fading up from the resting invitation." },
+      { "name": "rise", "value": "750ms cubic-bezier(.16,1,.3,1)", "purpose": "Project reveal: 14px up plus fade, gated behind html.js, disabled under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "stack-facts", "value": "32rem" },
+      { "name": "drop-secondary-nav", "value": "33rem" },
+      { "name": "two-column-lists", "value": "44rem" },
+      { "name": "desktop", "value": "52rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single most wanted action. Accent fill, paper text, inline SVG icon. Used for WhatsApp in the hero and the dock.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6Z\"/></svg>WhatsApp me</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.35rem;font-family:'Archivo',system-ui,sans-serif;font-size:1.0625rem;font-weight:600;letter-spacing:-.012em;text-decoration:none;border-radius:2px;transition:background-color .16s ease,color .16s ease,border-color .16s ease}.ds-btn svg{width:1.15em;height:1.15em;flex:none;display:block}.ds-btn-primary{background:var(--accent,#1B2FD8);color:var(--on-accent,#FCFCFA)}.ds-btn-primary:hover{background:var(--accent-deep,#1424A8)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#1B2FD8);outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The second action. Hairline border, no fill, same weight and size as primary; only the fill is withheld.",
+      "html": "<a class=\"ds-btn2 ds-btn-ghost\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"1.5\"/><path d=\"m3.6 6.6 7.5 5.6c.5.4 1.3.4 1.8 0l7.5-5.6\"/></svg>Email</a>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.35rem;font-family:'Archivo',system-ui,sans-serif;font-size:1.0625rem;font-weight:600;letter-spacing:-.012em;text-decoration:none;border-radius:2px;transition:border-color .16s ease,color .16s ease}.ds-btn2 svg{width:1.15em;height:1.15em;flex:none;display:block}.ds-btn-ghost{border:1px solid var(--rule,#DEDDD5);color:var(--ink,#111110)}.ds-btn-ghost:hover{border-color:var(--ink,#111110)}.ds-btn-ghost:focus-visible{outline:2px solid var(--accent,#1B2FD8);outline-offset:3px}"
+    },
+    {
+      "name": "Masthead Navigation",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Baseline-aligned wordmark against muted text destinations. Hit areas padded to 44px and pulled back with negative margin so the optics are unchanged.",
+      "html": "<header class=\"ds-masthead\"><a class=\"ds-wordmark\" href=\"#\">Wildan Rahman</a><nav class=\"ds-mastnav\"><a href=\"#\">Work</a><a href=\"#\">What I do</a><a href=\"#\">Contact</a></nav></header>",
+      "css": ".ds-masthead{display:flex;align-items:baseline;justify-content:space-between;gap:2rem;font-family:'Archivo',system-ui,sans-serif;padding-block:2.25rem}.ds-wordmark{font-weight:700;letter-spacing:-.03em;font-size:1.0625rem;color:var(--ink,#111110);text-decoration:none;padding-block:.6rem;margin-block:-.6rem}.ds-mastnav{display:flex;gap:2.5rem}.ds-mastnav a{font-size:1.0625rem;color:var(--ink-2,#56564E);text-decoration:none;padding:.6rem .4rem;margin:-.6rem -.4rem;transition:color .16s ease}.ds-mastnav a:hover{color:var(--accent,#1B2FD8)}.ds-mastnav a:focus-visible{outline:2px solid var(--accent,#1B2FD8);outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Live Frame",
+      "kind": "custom",
+      "refersTo": "stage",
+      "description": "The signature component. An anchor wrapping a scaled, non-interactive iframe of the real client site at a real viewport width. Shown here in its resting state: a legible standing invitation, which is also what a visitor without JS sees.",
+      "html": "<a class=\"ds-stage\" href=\"#\"><div class=\"ds-stage-note\"><b>nestlabs.games</b><span>Open the live site</span></div><span class=\"ds-stage-open\">Open live site<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 16 16 8\"/><path d=\"M9.5 8H16v6.5\"/></svg></span></a>",
+      "css": ".ds-stage{display:block;position:relative;aspect-ratio:1280/760;background:var(--rule-2,#EFEEE8);border:1px solid var(--rule,#DEDDD5);border-radius:3px;overflow:hidden;text-decoration:none;color:inherit;font-family:'Archivo',system-ui,sans-serif;transition:border-color .18s ease}.ds-stage:hover,.ds-stage:focus-visible{border-color:var(--ink,#111110)}.ds-stage-note{position:absolute;inset:0;display:grid;place-content:center;gap:.4rem;padding:1.5rem;text-align:center;color:var(--ink-2,#56564E);font-size:1.0625rem}.ds-stage-note b{display:block;color:var(--ink,#111110);font-weight:600;font-size:1.375rem;letter-spacing:-.022em}.ds-stage-open{position:absolute;z-index:2;right:.75rem;bottom:.75rem;display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .8rem;border-radius:2px;background:var(--ink,#111110);color:var(--paper,#FCFCFA);font-size:.8125rem;font-weight:600;letter-spacing:-.01em;opacity:0;transform:translateY(4px);transition:opacity .18s ease,transform .18s cubic-bezier(.16,1,.3,1)}.ds-stage-open svg{width:.9em;height:.9em;display:block}.ds-stage:hover .ds-stage-open,.ds-stage:focus-visible .ds-stage-open{opacity:1;transform:none}"
+    },
+    {
+      "name": "Fact Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The key/value list under each project. Hairline-separated rows, fixed muted key column, no fill and no bullets. Below 32rem the pair stacks.",
+      "html": "<ul class=\"ds-facts\"><li><span class=\"ds-k\">Built</span><span class=\"ds-v\">Design and front-end, start to finish</span></li><li><span class=\"ds-k\">Platform</span><span class=\"ds-v\">Static build on a custom domain</span></li></ul>",
+      "css": ".ds-facts{margin:0;padding:0;list-style:none;font-family:'Archivo',system-ui,sans-serif;border-top:1px solid var(--rule,#DEDDD5)}.ds-facts li{display:flex;gap:1rem;align-items:baseline;padding-block:.9rem;border-bottom:1px solid var(--rule-2,#EFEEE8);font-size:1.0625rem;color:var(--ink,#111110)}.ds-facts .ds-k{flex:none;width:9.5rem;color:var(--ink-2,#56564E);letter-spacing:.01em}"
+    },
+    {
+      "name": "Contact Channel Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "A full-width hairline-separated link row. Icon and trailing arrow are muted at rest; hover turns both accent and nudges the arrow up and right.",
+      "html": "<div class=\"ds-channels\"><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"1.5\"/><path d=\"m3.6 6.6 7.5 5.6c.5.4 1.3.4 1.8 0l7.5-5.6\"/></svg><span class=\"ds-ch-label\">wildanipa1@gmail.com</span><svg class=\"ds-ch-go\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 16 16 8\"/><path d=\"M9.5 8H16v6.5\"/></svg></a></div>",
+      "css": ".ds-channels{border-top:1px solid var(--rule,#DEDDD5);font-family:'Archivo',system-ui,sans-serif}.ds-channels a{display:flex;align-items:center;gap:1rem;padding-block:1.5rem;border-bottom:1px solid var(--rule,#DEDDD5);color:var(--ink,#111110);text-decoration:none;font-size:1.375rem;font-weight:600;letter-spacing:-.022em}.ds-channels svg{width:1.35rem;height:1.35rem;flex:none;display:block;color:var(--ink-2,#56564E);transition:color .16s ease}.ds-channels a:hover svg{color:var(--accent,#1B2FD8)}.ds-channels .ds-ch-label{flex:1;min-width:0;overflow-wrap:anywhere}.ds-channels .ds-ch-go{width:1rem;height:1rem;color:var(--rule,#DEDDD5);transition:transform .2s cubic-bezier(.16,1,.3,1),color .16s ease}.ds-channels a:hover .ds-ch-go{color:var(--accent,#1B2FD8);transform:translate(2px,-2px)}.ds-channels a:focus-visible{outline:2px solid var(--accent,#1B2FD8);outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Mobile Action Dock",
+      "kind": "nav",
+      "refersTo": "dock-primary",
+      "description": "Fixed two-up contact bar shown below 52rem. Paper ground, hairline top border, safe-area inset respected. WhatsApp carries the only accent fill on the phone viewport.",
+      "html": "<nav class=\"ds-dock\" aria-label=\"Contact\"><a class=\"ds-d-wa\" href=\"#\">WhatsApp</a><a class=\"ds-d-mail\" href=\"#\">Email</a></nav>",
+      "css": ".ds-dock{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;background:var(--paper,#FCFCFA);border-top:1px solid var(--rule,#DEDDD5);padding:.55rem .75rem;font-family:'Archivo',system-ui,sans-serif}.ds-dock a{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem;border-radius:2px;font-weight:600;font-size:1.0625rem;text-decoration:none;transition:background-color .16s ease,border-color .16s ease}.ds-dock .ds-d-wa{background:var(--accent,#1B2FD8);color:var(--on-accent,#FCFCFA)}.ds-dock .ds-d-wa:hover{background:var(--accent-deep,#1424A8)}.ds-dock .ds-d-mail{border:1px solid var(--rule,#DEDDD5);color:var(--ink,#111110)}.ds-dock .ds-d-mail:hover{border-color:var(--ink,#111110)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lit Workbench",
+    "overview": "A near-white sheet under even light, with the work itself laid on it and running. Nothing on this page decorates the work: no cards, no shadow, no texture, no illustration. The page is a ground, a set of hairlines, and one blue that means press this. Everything that could have been ornament was spent instead on type size, weight contrast, and the space above a heading.\n\nDensity is deliberately uneven, and that unevenness is the composition. The work section breathes at 144px above each heading; the capability list directly below it runs tight at roughly 21px per row. The page reads as a studio's own site: large type with real art direction, a strict left grid, and generous space rationed rather than sprayed.\n\nThe system refuses the category's icon-card triptych and refuses expressive world-building. It also refuses images: there is not one screenshot on this page. Where a portfolio would show a picture of a site, this one shows the site, live, at a real viewport width. That refusal is the argument the page makes, and it is the system's load-bearing rule.",
+    "keyCharacteristics": [
+      "Near-white ground, near-black ink, one ultramarine spent only on action",
+      "Hierarchy from weight (400-800) and size alone — no case changes, no width axis, no colour coding",
+      "Every division is a 1px hairline; zero box-shadow in the entire artifact",
+      "Live scaled iframes of the real client sites in place of screenshots",
+      "Negative tracking that tightens as type grows (-0.017em lead to -0.045em display)",
+      "Browser chrome — selection, caret, scrollbar, focus ring — themed from the same palette"
+    ],
+    "rules": [
+      { "name": "The Action-Only Rule", "body": "Ultramarine appears exclusively on things that do something: a button, a link to live work, a hovered channel, a focus ring, a text selection. It is never a heading colour, never a background panel, never an underline for emphasis. If a proposed use of the accent has no click target under it, it is wrong.", "section": "colors" },
+      { "name": "The Two-Greys Rule", "body": "Text is either full ink or muted ink. There is no third text tone and no opacity-faded text; secondary voice is a colour token, not opacity.", "section": "colors" },
+      { "name": "The No-Width-Axis Rule", "body": "The served Archivo file carries no usable wdth axis — measured at 2.7% total spread across 62-125, i.e. inert. Every font-variation-settings:'wdth' was removed from the build. Hierarchy in this system is carried by weight and size only. Do not reintroduce a width axis; it would ship a declaration that renders nothing.", "section": "typography" },
+      { "name": "The Tighten-As-You-Grow Rule", "body": "Tracking runs negative and gets more negative with size: body normal, lead -0.017em, section headings -0.035em, project names -0.042em, display -0.045em. New large type joins the ramp rather than sitting at default.", "section": "typography" },
+      { "name": "The One-Case Rule", "body": "Type is sentence case throughout. Emphasis is a weight change, never a case change.", "section": "typography" },
+      { "name": "The 4:1 Heading Rule", "body": "Space above a section heading is four times the space below it (144/36 at desktop). A heading belongs to what follows it.", "section": "layout" },
+      { "name": "The One Break Rule", "body": "At most one element per page leaves the measure. Full-bleed is an accent, and like the accent colour it stops being one when repeated.", "section": "layout" },
+      { "name": "The Hairline Rule", "body": "Every division is 1px. If a boundary needs more presence it darkens (rule to rule-2 to ink); it never thickens and it never casts.", "section": "elevation" },
+      { "name": "The No-Card Rule", "body": "There is no card. Content is separated by rules and space, not by boxed surfaces. A proposed component that needs a filled, bordered, padded box to make sense is out of world.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do spend the accent only on something clickable — button, live-work link, hovered channel, focus ring, selection.",
+      "Do carry hierarchy with weight (400-800) and size alone, on the 13/17/22/28/40/48/60/72/96 ladder.",
+      "Do separate with a 1px hairline, and darken it (rule to rule-2 to ink) when a boundary needs weight.",
+      "Do hold the 4:1 rhythm: the step token above a section heading, the step-in token below it.",
+      "Do show live work rather than pictures of work; if an exhibit cannot be live, it is a link, not an image.",
+      "Do size any full-bleed element from --vw with a 100vw fallback, so the scrollbar cannot decentre it.",
+      "Do gate reveal animations behind html.js and give every JS-driven element a legible resting state.",
+      "Do pad small hit targets to 44px and pull them back with negative margin so the optics are unchanged.",
+      "Do inline icons as 24px-box SVG stroked in currentColor."
+    ],
+    "donts": [
+      "Don't add a box-shadow. There are none in this system, and depth is not the mechanism it uses.",
+      "Don't introduce a card — a filled, bordered, padded box holding content.",
+      "Don't reintroduce a wdth axis or any font-variation-settings beyond weight; the served font has no usable width axis.",
+      "Don't use the accent as a heading colour, a background panel, or decoration of any kind.",
+      "Don't add a third text tone or fade text with opacity; the secondary voice is the muted ink token.",
+      "Don't put a screenshot on this surface.",
+      "Don't break the measure more than once per page.",
+      "Don't use 100vw for full-bleed; it counts the scrollbar.",
+      "Don't load an exhibit that a media query has hidden — a phone should never fetch a frame it will not show.",
+      "Don't reach for uppercase, letterspaced small caps, or a second typeface to create emphasis. Change the weight."
+    ]
+  }
+}
