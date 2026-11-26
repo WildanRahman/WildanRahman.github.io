@@ -1,250 +1,267 @@
 ---
-name: Wildan Rahman
-description: A near-white studio page where hierarchy is weight and size alone, every division is a hairline, and the only colour is the one you click.
+name: Wildan Rahman (v2, lusion light)
+description: A website builder's calling card that opens like a studio reel, in daylight.
 colors:
-  paper: "#FCFCFA"
-  ink: "#111110"
-  ink-2: "#56564E"
-  rule: "#DEDDD5"
-  rule-2: "#EFEEE8"
-  accent: "#1B2FD8"
-  accent-deep: "#1424A8"
-  on-accent: "#FCFCFA"
+  ultramarine: "#1B2FD8"
+  ultramarine-deep: "#1424A8"
+  ultramarine-soft: "#6C82FF"
+  ink: "#0E0F13"
+  ink-muted: "#565B69"
+  mist-ground: "#F2F3F7"
+  stage-grey: "#E3E6EE"
+  stage-hi: "#EEF0F5"
+  stage-lo: "#D7DBE5"
+  hairline: "#D3D7E1"
+  pill-stroke: "#BFC4D0"
+  white: "#FFFFFF"
 typography:
   display:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(2.75rem, 10.5vw, 6rem)"
+    fontFamily: "Archivo, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontSize: "clamp(3rem, 7.6vw, 6rem)"
     fontWeight: 800
-    lineHeight: 0.92
-    letterSpacing: "-0.045em"
+    lineHeight: 0.9
+    letterSpacing: "-0.04em"
   headline:
     fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 6.5vw, 3.75rem)"
+    fontSize: "clamp(2.5rem, 6.2vw, 5.25rem)"
     fontWeight: 700
     lineHeight: 0.92
-    letterSpacing: "-0.042em"
+    letterSpacing: "-0.04em"
+  statement:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(1.875rem, 3.9vw, 3.5rem)"
+    fontWeight: 500
+    lineHeight: 1.1
+    letterSpacing: "-0.03em"
   title:
     fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(1.75rem, 4vw, 2.5rem)"
-    fontWeight: 700
-    lineHeight: 0.92
-    letterSpacing: "-0.035em"
-  lead:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(1.1875rem, 1rem + 0.95vw, 1.75rem)"
-    fontWeight: 400
-    lineHeight: 1.36
-    letterSpacing: "-0.017em"
+    fontSize: "clamp(1.5rem, 2.9vw, 2.5rem)"
+    fontWeight: 600
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
   body:
     fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(1rem, 0.97rem + 0.18vw, 1.0625rem)"
+    fontSize: "clamp(1rem, .97rem + .18vw, 1.0625rem)"
     fontWeight: 400
     lineHeight: 1.55
-    letterSpacing: "normal"
   label:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.01em"
+  caption:
     fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
-    lineHeight: 1.55
-    letterSpacing: "0.01em"
+  counter:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(4.25rem, 10vw, 8rem)"
+    fontWeight: 500
+    lineHeight: 1
+    fontFeature: "tnum"
 rounded:
-  control: "2px"
-  frame: "3px"
+  stage: "clamp(16px, 1.6vw, 24px)"
+  shot: "clamp(6px, .8vw, 12px)"
+  pill: "999px"
 spacing:
-  shell: "clamp(1.25rem, 5vw, 5.5rem)"
-  step: "clamp(4.5rem, 11vw, 9rem)"
-  step-in: "clamp(1.5rem, 3vw, 2.25rem)"
-  max: "84rem"
+  edge: "clamp(12px, 1.7vw, 26px)"
+  inset: "clamp(20px, 3.3vw, 56px)"
+  gutter: "24px"
+  section: "clamp(120px, 15vw, 220px)"
 components:
   button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
-    rounded: "{rounded.control}"
-    padding: "0.85rem 1.35rem"
-    typography: "{typography.body}"
+    backgroundColor: "{colors.ultramarine}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.pill}"
+    typography: "{typography.label}"
+    height: "54px"
+    padding: "0 26px"
   button-primary-hover:
-    backgroundColor: "{colors.accent-deep}"
-    textColor: "{colors.on-accent}"
-  button-ghost:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0.85rem 1.35rem"
-  stage:
-    backgroundColor: "{colors.rule-2}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.frame}"
-  stage-open:
+    backgroundColor: "{colors.ultramarine-deep}"
+  button-ink:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.control}"
-    padding: "0.5rem 0.8rem"
-  dock-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
-    rounded: "{rounded.control}"
-    padding: "0.8rem"
+    textColor: "{colors.white}"
+    rounded: "{rounded.pill}"
+    height: "40px"
+    padding: "0 18px"
+  button-ink-hover:
+    backgroundColor: "{colors.ultramarine}"
+  button-white:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    height: "54px"
+    padding: "0 26px"
+  button-white-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.white}"
+  button-line:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    height: "46px"
+    padding: "0 20px"
+  tag:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "6px 13px"
+  stage:
+    backgroundColor: "{colors.stage-grey}"
+    rounded: "{rounded.stage}"
+    padding: "{spacing.inset}"
+  visit-chip:
+    backgroundColor: "{colors.ultramarine}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.pill}"
+    size: "112px"
 ---
 
-# Design System: Wildan Rahman
+# Design System: Wildan Rahman (v2, lusion light)
 
 ## Overview
 
-**Creative North Star: "The Lit Workbench"**
+**Creative North Star: "The Daylight Reel"**
 
-A near-white sheet under even light, with the work itself laid on it and running. Nothing on this page decorates the work: no cards, no shadow, no texture, no illustration. The page is a ground, a set of hairlines, and one blue that means *press this*. Everything that could have been ornament was spent instead on type size, weight contrast, and the space above a heading.
+The site opens the way a studio reel opens, but in daylight. A grey counter rolls from 000 to 100 against a thin bar; the bar folds into "hi", the screen floods ultramarine, and "hi" zooms through the screen like a launch animation, opening onto a rounded hero stage where a pile of glossy plastic web parts (chevrons, toggles, cursors, browser windows, radio buttons, keycaps) drops in and moves away from the pointer. After that first act the page goes quiet: cool mist ground, near-black ink type set big and tight, hairline rules, and the client work presented on trays in each client's own colour.
 
-Density is deliberately uneven, and that unevenness is the composition. The work section breathes at 144px above each heading; the capability list directly below it runs tight at roughly 21px per row. The page reads as a studio's own site: large type with real art direction, a strict left grid, and generous space rationed rather than sprayed.
+Density is low and the type does the structural work. Every section sits on one text column edge (page edge plus stage inset), large headings run at -0.04em, and secondary copy drops to a cool grey ink. Depth and spectacle live in exactly two places: the 3D stage and the screenshot trays. Everything else is flat.
 
-The system refuses the category's icon-card triptych and refuses expressive world-building. It also refuses images: there is not one screenshot on this page. Where a portfolio would show a picture of a site, this one shows the site, live, at a real viewport width. That refusal is the argument the page makes, and it is the system's load-bearing rule.
+This world replaces v1 (light editorial, see `../DESIGN.md`) on the user's explicit request for a lusion.co feel made light. It is light only: dark mode was removed on purpose, and the dark WebGL-studio default is the named anti-reference.
 
 **Key Characteristics:**
-- Near-white ground, near-black ink, one ultramarine spent only on action
-- Hierarchy from weight (400-800) and size alone — no case changes, no width axis, no colour coding
-- Every division is a 1px hairline; zero `box-shadow` in the entire artifact
-- Live scaled iframes of the real client sites in place of screenshots
-- Negative tracking that tightens as type grows (-0.017em lead to -0.045em display)
-- Browser chrome — selection, caret, scrollbar, focus ring — themed from the same palette
+- Light only: mist ground, soft-grey stages, ink type; no dark theme.
+- One accent, ultramarine, on every action and on part of the 3D pile.
+- Archivo 400-800, display set at 800 with -0.04em tracking.
+- Rounded stages (16-24px) as the only containers; everything else is ruled lists.
+- Glossy 3D web parts are the only ornament; client colour appears only on that client's tray.
+- Motion is staged: one loader act, then single-use reveals tied to content.
 
 ## Colors
 
-A warm-neutral paper-and-ink palette with a single cold accent; the whole page is three greys and one blue.
+A cool, nearly colourless daylight palette carried by one saturated ultramarine; the only other colour on the page belongs to the clients.
 
 ### Primary
-- **Hard Ultramarine** (`{colors.accent}`): The action colour. Primary button fill, project links, channel-row hover, `::selection`, `caret-color`, `accent-color`, the focus ring, and the mobile dock's WhatsApp button. Nowhere else.
-- **Ultramarine Deep** (`{colors.accent-deep}`): The hovered state of the primary button only. It darkens the fill without shifting hue.
+- **Ultramarine** (#1B2FD8): every action. WhatsApp pill, the Visit-site chip, live-site links in facts, focus rings, text selection, caret, the hover state of the ink pill, the loader's full-screen flood behind the white "hi". On the 3D pile the same hue is used as a lit plastic (#2541FF material, read as this ultramarine after tone mapping) on roughly a quarter to a third of the parts.
+- **Deep Ultramarine** (#1424A8): hover and pressed for ultramarine fills and links.
+- **Soft Ultramarine** (#6C82FF): the small status dot inside the ink pill only.
 
 ### Neutral
-- **Warm Paper** (`{colors.paper}`): The page ground, and the text colour sitting on accent fills. There is no second surface colour — this system has no "card background".
-- **Near-Black Ink** (`{colors.ink}`): All primary text, the live-frame chip fill, the rule that opens the contact section, and the border a live frame raises to on hover.
-- **Muted Ink** (`{colors.ink-2}`): The secondary voice — the trade line under the name, project descriptions, fact keys, captions, colophon, contact-row icon strokes, and the scrollbar thumb on hover.
-- **Hairline** (`{colors.rule}`): Structural divisions — section rules, project separators, ghost-button and frame borders, the resting link underline, the resting contact-row arrow.
-- **Hairline Faint** (`{colors.rule-2}`): Sub-divisions inside a list (fact rows, capability rows), the scrollbar track, and the resting ground of a live frame before it loads.
+- **Ink** (#0E0F13): all primary text, the ink pill, the loader bar before the fold, strong top rules on lists, ink plastic parts.
+- **Muted Ink** (#565B69): secondary copy, the trade line under the name, list keys, captions, colophon.
+- **Mist Ground** (#F2F3F7): page background, theme colour, dock glass base.
+- **Stage Grey** (#E3E6EE), **Stage Highlight** (#EEF0F5), **Stage Shade** (#D7DBE5): the three stops of the stage's off-centre radial gradient, and the loader's flat fill.
+- **Hairline** (#D3D7E1): row dividers in lists, the dock's top edge.
+- **Pill Stroke** (#BFC4D0): outline pills; tags use a close sibling (#C5CAD5).
+- **White** (#FFFFFF): white pill, text on ultramarine and ink, screenshot backing, white plastic parts.
+
+### Client tray colours (per project, not system colours)
+Each project tray carries its client's colour as a 155deg two-stop gradient set inline (`--tray`, `--tray-2`): Playcastle yellow (#F6CF4A to #F0BE1C), Nest purple (#8E6BFF to #6B45F2). A new project brings its own pair from the client's brand.
 
 ### Named Rules
-**The Action-Only Rule.** Ultramarine appears exclusively on things that do something: a button, a link to live work, a hovered channel, a focus ring, a text selection. It is never a heading colour, never a background panel, never an underline for emphasis. If a proposed use of the accent has no click target under it, it is wrong.
+**The One Action Colour Rule.** If it can be clicked toward a conversation or a live site, it is ultramarine (or ink that turns ultramarine on hover). Ultramarine never decorates static text.
 
-**The Two-Greys Rule.** Text is either full ink or muted ink. There is no third text tone and no opacity-faded text; secondary voice is a colour token, not `opacity`.
+**The Client's Own Colour Rule.** Client colour appears only on that client's tray, behind that client's screenshots. It never leaks into type, buttons, or the stage.
 
 ## Typography
 
-**Display Font:** Archivo (self-hosted variable woff2, weights 400-800, `font-display: swap`)
-**Body Font:** Archivo — the same face at the same optical settings
-**Label/Mono Font:** none
+**Display Font:** Archivo (self-hosted variable, latin subset, weights 400-800), with system-ui, -apple-system, Segoe UI fallback
+**Body Font:** Archivo, same file
+**Label/Mono Font:** none; the loader counter is Archivo with tabular numerals
 
-**Character:** One grotesk doing everything, drawn tight. Large sizes are set at 0.92 line-height with aggressive negative tracking so headings read as a single dense mass; body relaxes to 1.55 and normal tracking. The whole personality of the type is the jump between 400 and 800 in the same family.
+**Character:** One grotesque across the whole range. Weight and tracking carry the hierarchy: 800 and -0.04em for the name, 400 at body size for reading.
 
 ### Hierarchy
-
-The rendered ladder at 1440px is **13 / 17 / 22 / 28 / 40 / 48 / 60 / 72 / 96**. Four steps are carried as tokens (13, 17, 22, 28); the five larger steps are produced by viewport clamps. The ratio between steps is roughly 1.28.
-
-- **Display** (800, `{typography.display}`, 0.92): The name, once, at the top. The largest type on the page by a wide margin, left-aligned on the grid.
-- **Trade line** (400, `clamp(1.5rem, 5.2vw, 3rem)`, 1.02, muted ink): The occupation, set as a block inside the H1 at roughly half the name's size. The weight drop from 800 to 400 does the demotion; the colour drop confirms it.
-- **Headline** (700, `{typography.headline}`, 0.92): Project names — the second-largest thing on the page.
-- **Contact call** (700, `clamp(2.25rem, 8vw, 4.5rem)`): The closing invitation, sized between headline and display so the page ends near its peak.
-- **Title** (700, `{typography.title}`, 0.92): Section headings.
-- **Subtitle** (600, 22px, 1.15): Capability names in the left column of the capability list.
-- **Lead** (400, `{typography.lead}`, 1.36): The hero proposition at a 26ch measure; the contact lead at 38ch in muted ink.
-- **Body** (400, `{typography.body}`, 1.55): Descriptions and fact values. Prose measures cap at 34ch (default lede), 46ch (project description), 56ch (capability copy).
-- **Label** (400, `{typography.label}`, +0.01em): Frame captions, fact keys, colophon. The only place tracking goes positive.
+- **Display** (800, clamp(3rem, 7.6vw, 6rem), 0.9): the name on the hero stage and the About hero; the contact heading runs the same weight at clamp(2.75rem, 7.8vw, 6rem). On phones the name scales to clamp(3.25rem, 16.5vw, 5.25rem) at 0.88.
+- **Headline** (700, clamp(2.5rem, 6.2vw, 5.25rem), 0.92): section heads ("Selected work", "What I do"). Project titles use 700 at clamp(2rem, 4.2vw, 3.6rem).
+- **Statement** (500, clamp(1.875rem, 3.9vw, 3.5rem), 1.1, max 22ch, balanced): the one big sentence after the hero.
+- **Title** (600, clamp(1.5rem, 2.9vw, 2.5rem), 1.02): capability rows.
+- **Trade line** (400, clamp(1.375rem, 2.9vw, 2.5rem), muted ink): the role under the name, a light-weight echo of the display.
+- **Body** (400, ~16-17px, 1.55, 46-52ch): project descriptions, About prose (prose runs larger at up to 1.25rem).
+- **Label** (600, 15px, -0.01em): pills, chip, nav (nav at 500).
+- **Caption** (400, 13px, muted ink): list keys, tags (500), colophon, strip.
+- **Counter** (500, clamp(4.25rem, 10vw, 8rem), tabular numerals): loader odometer only.
 
 ### Named Rules
-**The No-Width-Axis Rule.** The served Archivo file carries no usable `wdth` axis — measured at 2.7% total spread across 62-125, i.e. inert. Every `font-variation-settings:'wdth'` was removed from the build. Hierarchy in this system is carried by **weight and size only**. Do not reintroduce a width axis; it would ship a declaration that renders nothing.
+**The Negative Tracking Rule.** Anything 24px and up is tracked negative (-0.025em to -0.04em); the larger, the tighter. Body stays at normal tracking.
 
-**The Tighten-As-You-Grow Rule.** Tracking runs negative and gets more negative with size: body normal, lead -0.017em, section headings -0.035em, project names -0.042em, display -0.045em. New large type joins the ramp rather than sitting at default.
-
-**The One-Case Rule.** Type is sentence case throughout. Emphasis is a weight change, never a case change.
+**The No Uppercase Rule.** There are no uppercase labels, eyebrows or kickers. Section heads stand alone; small text is sentence case in muted ink.
 
 ## Layout
 
-A single left-aligned column on a strict grid. The shell caps at `{spacing.max}` (84rem), centres itself, and pads inline with `{spacing.shell}` — a clamp running from 20px on a phone to 88px on a wide desktop, so side margin grows with the viewport instead of stepping.
+One shell, one text column. The page edge (`--edge`, 12-26px) frames full-width stages; the stage inset (`--inset`, 20-56px) is added to it to get the single column edge every text block aligns to, so copy inside the stage and copy on the ground line up vertically. Shell max-width is 1720px.
 
-**The spacing rhythm is asymmetric, and that asymmetry is the system.** Above a section heading: `{spacing.step}` (measured 144px at desktop). Below it: `{spacing.step-in}` (36px). Four to one, so a heading sits with its content rather than floating between blocks. Within-section rhythm is per-component clamps; these two are the only global rhythm tokens.
+Content blocks use a 12-column grid with 24px column gaps: statement 9 + 3, project meta title 5 + body at column 7, capability rows 6 + 5. Trays break out of the shell by the inset on both sides so they align with the hero stage's outer edges.
 
-**Breakpoints actually used** (all in `rem`, so they respect text zoom):
-- **52rem** — the structural break. Exhibits go two-up, the project head splits into a 1.15fr / 1fr two-column, the mobile dock disappears, and the 1280px desktop stage is revealed. Below it that stage is `display:none` and is never fetched.
-- **44rem** — the fact list goes two-column and the capability list splits into a 15rem heading column plus body.
-- **33rem** — the secondary nav destination drops. Never "Work".
-- **32rem** — fact key and value stop sharing a line and stack.
+The header is a three-part strip (wordmark, two-line proposition, nav with ink pill). The hero stage fills the viewport less header and a 52px strip below it, clamped 540-1040px. Vertical rhythm between sections is generous (104-230px), between projects 80-160px.
 
-**The container is broken exactly once**, on the lead exhibit, and the break sizes from a JS-set `--vw` holding `documentElement.clientWidth`, not `100vw`. `100vw` includes the scrollbar, which would shove the page's one grid-breaking element off centre by the scrollbar's width. Any future full-bleed element uses `--vw` with a `100vw` fallback.
-
-### Named Rules
-**The 4:1 Heading Rule.** Space above a section heading is four times the space below it (144/36 at desktop). A heading belongs to what follows it.
-
-**The One Break Rule.** At most one element per page leaves the measure. Full-bleed is an accent, and like the accent colour it stops being one when repeated.
+Breakpoints: 64rem collapses side columns; 52rem is the phone switch (proposition hidden, stage still image swaps to the phone render, trays go 4:5 with the phone screenshot only, the fixed bottom dock with WhatsApp and Email appears); 33rem drops the Work nav link and stacks fact rows.
 
 ## Elevation & Depth
 
-**This system has no shadows.** There is not a single `box-shadow` in the artifact, and none may be added. Depth is entirely hairline and tone: a 1px `{colors.rule}` border separates, a 1px `{colors.rule-2}` border sub-divides, and a `{colors.rule-2}` fill marks a surface that is waiting (an unloaded frame). The contact section opens on a full-ink 1px rule — the only heavier division on the page, and it is heavier by colour, not by width.
+Flat by default. The page, lists, header and pills carry no shadows; depth comes from two sources only. The hero stage gets depth from its radial gradient and the real-time 3D scene (glossy clearcoat plastic, ACES tone mapping, soft contact darkening). The work trays get depth from screenshots floating on the client colour with long, soft, negative-spread drop shadows.
 
-State is expressed by border colour and by revealing a chip, never by lift. A hovered live frame raises its border from hairline to ink; nothing translates on Z.
+### Shadow Vocabulary
+- **Floating desktop shot** (`box-shadow: 0 2px 4px rgba(14,15,19,.08), 0 34px 70px -28px rgba(14,15,19,.45)`): the laptop-width screenshot on a tray.
+- **Floating phone shot** (`box-shadow: 0 2px 4px rgba(14,15,19,.1), 0 40px 80px -24px rgba(14,15,19,.5)`): the phone screenshot, slightly deeper so it reads in front.
+- **Dock glass** (`backdrop-filter: saturate(1.4) blur(12px)` over rgba(242,243,247,.92)): phone dock only.
 
 ### Named Rules
-**The Hairline Rule.** Every division is 1px. If a boundary needs more presence it darkens (`rule` to `rule-2` to `ink`); it never thickens and it never casts.
-
-**The No-Card Rule.** There is no card. Content is separated by rules and space, not by boxed surfaces. A proposed component that needs a filled, bordered, padded box to make sense is out of world.
+**The Two Stages Rule.** Only the hero stage and the work trays have depth. If a new surface wants a shadow, it is either a screenshot on a tray or it stays flat.
 
 ## Shapes
 
-Effectively square. Two radii exist and both are sub-perceptual: `{rounded.control}` (2px) on buttons, the dock, the live-frame chip and the focus ring; `{rounded.frame}` (3px) on the live frames themselves. They take the raw edge off a filled rectangle; they are not meant to read as rounding.
+Two corner families. Containers (hero stage, About hero, trays) share one radius, clamp(16px, 1.6vw, 24px). Interactive elements are full pills (999px): buttons, tags, dock buttons, nav hover areas; the Visit chip is a 112px circle. Screenshots get small device-like corners (6-12px desktop, 10-26px phone).
 
-The form language is rectangular and horizontal: full-width rules, full-width list rows, a two-column grid that is a split rather than a set of tiles. Icons are inline SVG line drawings on a 24px box at 1.7 stroke weight (2.2-2.4 for the small diagonal arrows), stroked in `currentColor` so they inherit whatever the text does. No icon fonts, no glyph characters, no filled icon shapes apart from the WhatsApp bubble's interior.
+Lists are built from rules, not boxes: a 1px ink top rule opens a list, 1px hairline rules separate rows. The 3D parts follow the same vocabulary: stadiums, rounded rectangles, and circles, extruded with bevels.
 
 ## Components
 
 ### Buttons
-- **Shape:** Effectively square (2px radius), inline-flex with a 0.6rem gap to its icon, padded 0.85rem by 1.35rem.
-- **Primary:** Ultramarine fill, paper text, weight 600 at 17px, -0.012em. Reserved for the single most wanted action (WhatsApp).
-- **Ghost:** Hairline border, ink text, no fill. The second action (Email).
-- **Hover / Focus:** Primary darkens to `{colors.accent-deep}`; ghost's border darkens to ink. Both transition background, border and colour at 160ms ease. Focus is the global 2px ultramarine ring at 3px offset.
-- **Rule:** Both actions are set at full weight and full size. The second action is demoted only by losing its fill, never by shrinking or greying.
+Tactile pills that confirm a press with a slight shrink (scale .97).
+- **Shape:** full pill (999px); 40px compact, 54px large (50px on phones), 46px outline.
+- **Primary (ultramarine):** WhatsApp, white label with a line icon, darkens to deep ultramarine on hover.
+- **Ink:** header "Let's talk", ink with a soft-ultramarine dot; turns ultramarine on hover, dot turns white.
+- **White:** Email next to WhatsApp on the stage; inverts to ink on hover.
+- **Outline:** 1px pill stroke, ink text, arrow nudges 3px right on hover while the pill fills ink.
+- **Focus:** 2px ultramarine outline, 3px offset, everywhere.
+
+### Tags
+Caption-size pills with a 1px grey stroke and ink text (Design, Build, Launch). Static, not clickable.
+
+### Project tray (signature)
+A 16:9 rounded container (4:5 on phones) in the client's colour gradient holding a desktop screenshot left and a phone screenshot right, the whole tray linking to the live site. On hover the shots lift slightly and a 112px ultramarine "Visit site" circle follows the pointer; on keyboard focus it centres. On reveal the tray opens from an inset clip while the shots settle from 1.07 scale. On phones the desktop shot and chip are dropped and the phone shot sits centred at half width.
+
+### Fact and capability lists
+Ruled rows: muted caption key, ink value; live-site values are ultramarine links with a 1px underline at 3px offset. Capability rows pair a 600 title with muted body on the 12-column grid.
+
+### Contact channels
+Full-width ruled rows (key, large value, diagonal arrow). The whole row turns ultramarine on hover; the value slides 8px right and the arrow moves up-right.
 
 ### Navigation
-- **Masthead:** Baseline-aligned wordmark (700, 17px) against three text destinations (muted ink, 17px, no underline). Hover goes ultramarine. Hit areas are padded to 44px and pulled back with negative margin so the optics do not change.
-- **Mobile dock:** Fixed to the bottom below 52rem — paper ground, hairline top border, `env(safe-area-inset-bottom)` respected, two equal columns. WhatsApp carries the accent fill; Email is a hairline ghost. The colophon reserves 6rem of bottom padding to clear it, dropping to 3rem above 52rem.
+Header: wordmark (700) left, proposition centre, text links (500) that turn ultramarine on hover, ink pill right. Phones: a fixed bottom dock (WhatsApp ultramarine, Email white with hairline stroke, 48px pills) on mist glass, hidden during the loader.
 
-### Lists (facts and capabilities)
-- **Style:** Bordered top, rows separated by a faint hairline, no fill, no bullets. The fact list is a fixed 9.5rem muted key against a fluid value; the capability list is a 15rem heading column against 56ch of body.
-- **Density:** Fact rows at 0.9rem block padding, capability rows at 1.05-1.35rem — deliberately tight against the generosity of the work section above.
-- **Narrow:** Below 32rem the fact key stacks above its value, since a fixed key column strangles the value on a phone line.
+### Hero stage and pile (signature)
+A full-width rounded stage with a radial grey gradient. The 3D pile (32 parts, 20 on small screens; white, ink and ultramarine glossy plastic) sits right on desktop and top on phones, bleeding off the edges. Parts rest facing the camera; the pointer repels them, a click bursts them. The name and action buttons occupy a hard keep-out box no part may enter, so ink type never sits over ink plastic. The render loop sleeps once the pile is still. Without WebGL or JS, or before it boots, a still rendered from the same scene shows instead (desktop and phone crops), and must be re-rendered whenever the scene changes.
 
-### Live Frame (signature component)
-The page's central device and its whole argument. Each exhibit is an anchor wrapping a non-interactive `iframe` of the real client site, loaded at a real viewport width (1280 or 390) and CSS-scaled to fit its container, so the visitor watches the actual site rather than a picture of it.
-
-- **Resting state:** A faint-hairline ground carrying a legible standing invitation (the domain, then "Open the live site"). This is also the only state a visitor without JavaScript ever sees — a real link, never a spinner.
-- **Mounting:** IntersectionObserver at a 200px root margin, with a 1.6s safety-net reveal and a `visibilitychange` handler, so a backgrounded tab can never leave the work invisible. A load failure rewrites the invitation to explain itself rather than leaving an empty box.
-- **States:** Two, both authored. At rest, hairline border. On hover or `:focus-visible`, the border goes ink and the "Open live site" chip (ink fill, paper text, 13px/600) fades and slides in from 4px below.
-- **Responsive:** The 1280 stage is `display:none` below 52rem and is never fetched — at that width a desktop page scales to about 0.26 and is a smear. The 390 stage is the one that reads on a phone.
-- **Motion:** The iframe fades in over 700ms on the shared ease once loaded; `prefers-reduced-motion` removes the fade.
-
-### Reveal
-Content rises 14px and fades in over 750ms on the shared ease. The hidden state is scoped behind an `html.js` class, so content is never invisible when the script does not run, and it is disabled entirely under `prefers-reduced-motion`.
-
-### Browser surfaces
-Selection, caret, form accent colour, the scrollbar (12px, faint-hairline track, warm grey thumb with a 3px track-coloured inset ring, darkening to muted ink on hover) and the focus ring are all themed from the palette. The browser's own chrome is treated as part of the page.
+### Loader (signature)
+A full-screen stage-grey sheet (an SVG veil) with a 10px bar centred and a rolling three-digit odometer bottom-left on the text column. The counter is capped by real load progress (font, library, scene), with a minimum duration (2.7s first visit, 1.1s on return in the session). At 100 the bar's four strokes fold into a blocky lowercase "hi" in ink. The veil then floods ultramarine with "hi" in white, and the X-style launch follows: "hi" becomes a cut-out window in the veil, takes a small breath in, and zooms toward the viewer with an accelerating ease until the visitor passes through the stem of the "i" onto the page. The pile starts dropping and the header rises in as the zoom begins. Reduced motion skips the fold and zoom and fades. A 10s failsafe never leaves the page hidden.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** spend `{colors.accent}` only on something clickable — button, live-work link, hovered channel, focus ring, selection.
-- **Do** carry hierarchy with weight (400-800) and size alone, on the 13/17/22/28/40/48/60/72/96 ladder.
-- **Do** separate with a 1px hairline, and darken it (`rule` to `rule-2` to `ink`) when a boundary needs weight.
-- **Do** hold the 4:1 rhythm: `{spacing.step}` above a section heading, `{spacing.step-in}` below it.
-- **Do** show live work rather than pictures of work; if an exhibit cannot be live, it is a link, not an image.
-- **Do** size any full-bleed element from `--vw` with a `100vw` fallback, so the scrollbar cannot decentre it.
-- **Do** gate reveal animations behind `html.js` and give every JS-driven element a legible resting state.
-- **Do** pad small hit targets to 44px and pull them back with negative margin so the optics are unchanged.
-- **Do** inline icons as 24px-box SVG stroked in `currentColor`.
+- **Do** align every text block to the single column edge (`--edge` + `--inset`), inside stages and on the ground alike.
+- **Do** put ultramarine (#1B2FD8) on every action and nowhere decorative.
+- **Do** show client work as real screenshots of the live site on a tray in that client's colour, with a provenance sidecar beside every shipped raster.
+- **Do** keep the 3D pile limited to the web-part vocabulary (chevrons, toggles, cursors, browser windows, radios, keycaps) in white, ink and ultramarine plastic.
+- **Do** keep the name's box a hard keep-out zone for the 3D parts.
+- **Do** honour reduced motion: pre-settled pile, no fold, reveals shown immediately.
+- **Do** keep the site runnable from file:// (vendored classic-script three.js, no bundler) and let the render loop sleep when still.
+- **Do** use clamp() for every display size and the stage radius so the system scales without breakpoints.
 
 ### Don't:
-- **Don't** add a `box-shadow`. There are none in this system, and depth is not the mechanism it uses.
-- **Don't** introduce a card — a filled, bordered, padded box holding content.
-- **Don't** reintroduce a `wdth` axis or any `font-variation-settings` beyond weight; the served font has no usable width axis.
-- **Don't** use the accent as a heading colour, a background panel, or decoration of any kind.
-- **Don't** add a third text tone or fade text with `opacity`; the secondary voice is `{colors.ink-2}`.
-- **Don't** put a screenshot on this surface.
-- **Don't** break the measure more than once per page.
-- **Don't** use `100vw` for full-bleed; it counts the scrollbar.
-- **Don't** load an exhibit that a media query has hidden — a phone should never fetch a frame it will not show.
-- **Don't** reach for uppercase, letterspaced small caps, or a second typeface to create emphasis. Change the weight.
+- **Don't** add a dark mode or a dark stage; this world is light only.
+- **Don't** add uppercase eyebrows, kickers or numbered section labels above headings.
+- **Don't** add shadows to anything other than screenshots on trays.
+- **Don't** use client colours outside their own tray.
+- **Don't** add ornament beyond the 3D web parts: no gradients on type, no decorative icons, no illustration.
+- **Don't** let the loader run on fake time alone; it is capped by real progress and must never block the page past 10s.

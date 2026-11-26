@@ -2,3 +2,10 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# local only, not part of the published site
+PRODUCT.md
+v1-editorial/
+v2-lusion-light/
+.impeccable/review/
+img/*.json

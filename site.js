@@ -1,265 +1,266 @@
 (function () {
   'use strict';
 
-  /* ── Theme ─────────────────────────────────────────────────────────
-     The head script has already applied any stored choice before first
-     paint. This only wires the toggle and keeps the browser chrome in
-     step. No stored value means "follow the system", which stays true
-     if the visitor changes their OS setting while the page is open. */
-
   var root = document.documentElement;
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var quick = root.classList.contains('quick');
+  var loader = document.querySelector('.loader');
+  var stage = document.getElementById('stage');
 
-  /* Light unless the visitor has asked for dark. The device setting is
-     deliberately not consulted: everyone gets the same first impression. */
-  function resolved() {
-    return root.dataset.theme === 'dark' ? 'dark' : 'light';
-  }
+  function easeInOut(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
 
-  function paintChrome() {
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      meta.setAttribute('content',
-        getComputedStyle(root).getPropertyValue('--paper').trim() || '#FCFCFA');
-    }
-    var btn = document.querySelector('.theme-toggle');
-    if (btn) {
-      var goingDark = resolved() === 'light';
-      btn.setAttribute('aria-label', goingDark ? 'Switch to dark mode' : 'Switch to light mode');
-      btn.setAttribute('aria-pressed', resolved() === 'dark' ? 'true' : 'false');
-    }
-  }
+  /* ── 3D boot ───────────────────────────────────────────────────────
+     three.js is fetched here rather than in a <script> tag, so the loader
+     can count it arriving. Any failure lands on the still image. */
 
-  var toggle = document.querySelector('.theme-toggle');
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      var next = resolved() === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      paintChrome();
+  var gates = { dom: false, font: false, lib: false, scene: false };
+  var hero = null;
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.async = false;
+      s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
     });
   }
-  paintChrome();
 
-  /* ── Nav underline ─────────────────────────────────────────────────
-     Marks the section you are actually looking at, not just the link you
-     last clicked. The page's own link is the resting position. */
+  function fail() {
+    hero = null;
+    root.classList.remove('has-3d');
+    root.classList.add('no-3d');
+    gates.lib = gates.scene = true;
+  }
 
-  var nav = document.querySelector('.mast-nav');
-  if (nav) (function () {
-    var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
-    if (!links.length) return;
+  function hasWebGL() {
+    try {
+      var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+    } catch (e) { return false; }
+  }
 
-    var line = document.createElement('span');
-    line.className = 'nav-underline';
-    nav.appendChild(line);
+  if (stage) {
+    stage.classList.add('is-waiting');
+    if (!hasWebGL()) fail();
+    else {
+      loadScript('vendor/three.min.js')
+        .then(function () { gates.lib = true; return loadScript('hero3d.js'); })
+        .then(function () {
+          hero = window.Hero3D && window.Hero3D.start(stage, { reduced: reduced, onLost: fail });
+          if (!hero || !hero.ok) { fail(); return; }
+          root.classList.add('has-3d');
+          return hero.ready.then(function () { gates.scene = true; });
+        })
+        .catch(fail);
+    }
+  }
 
-    /* the link that owns this page, used whenever no section is in view */
-    var home = nav.querySelector('a[aria-current="page"]');
+  /* ── Loader ────────────────────────────────────────────────────────
+     A bar fills and a three-digit counter rolls to 100. The count is real:
+     it can't pass what has actually loaded, and it can't run faster than a
+     minimum time, so a fast connection still gets the moment. At 100 the
+     bar folds into "hi" and the visitor is zoomed through it. */
 
-    /* only same-page hashes can be tracked by scroll */
-    var tracked = links.map(function (a) {
-      var h = a.getAttribute('href') || '';
-      if (h.charAt(0) !== '#' || h.length < 2) return null;
-      return document.querySelector(h);
-    });
+  if (loader) (function () {
+    var fill = loader.querySelector('.ld-fill');
+    var track = loader.querySelector('.ld-track');
+    var mark = loader.querySelector('.ld-mark');
+    var strips = Array.prototype.slice.call(loader.querySelectorAll('.ld-strip'));
 
-    /* deliberately undefined, not null: the first activate(null) must not
-       be mistaken for "already there" and skip the initial placement */
-    var current;
+    gates.dom = true;
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { gates.font = true; });
+    else gates.font = true;
+    if (!stage) gates.lib = gates.scene = true;
 
-    /* the work page has no self-link, so it rests on its first section */
-    var resting = home || links[tracked.findIndex(function (s) { return !!s; })] || null;
+    /* nothing may hold the page hostage: past this, count out regardless */
+    setTimeout(function () { gates.font = gates.lib = gates.scene = true; }, 7000);
 
-    /* The line rests at width:0/opacity:0 in CSS and transitions to its
-       real size. On the very first placement there is nothing to animate
-       from — the browser may not have resolved the starting style yet, in
-       which case the transition never runs and the line is left at zero
-       width, invisible, until something moves it. So the first placement
-       is applied with transitions off and flushed before they come back. */
-    var primed = false;
+    function cap() {
+      return 0.1 + (gates.dom ? 0.12 : 0) + (gates.font ? 0.16 : 0) + (gates.lib ? 0.32 : 0) + (gates.scene ? 0.3 : 0);
+    }
 
-    function place(el) {
-      if (!el) { line.style.opacity = '0'; return; }
-      var cs = getComputedStyle(el);
-      var padL = parseFloat(cs.paddingLeft) || 0;
-      var padR = parseFloat(cs.paddingRight) || 0;
-
-      if (!primed) line.style.transition = 'none';
-
-      /* the links carry padding for a 44px hit area — underline the words,
-         not the hit area, or the line runs wider than the text */
-      line.style.width = (el.offsetWidth - padL - padR) + 'px';
-      line.style.transform = 'translateX(' + (el.offsetLeft + padL) + 'px)';
-      line.style.opacity = '1';
-
-      if (!primed) {
-        void line.offsetWidth;      /* flush, so the next move animates */
-        line.style.transition = '';
-        primed = true;
+    /* each column rolls up to its next digit; going past 9 it rolls on
+       through the trailing 0 and snaps back, like a real odometer */
+    var col = [0, 0, 0], busy = [0, 0, 0];
+    function roll(i, v) {
+      var s = strips[i];
+      if (!s || col[i] === v) return;
+      clearTimeout(busy[i]);
+      if (v > col[i] || reduced) {
+        s.style.transition = reduced ? 'none' : '';
+        s.style.transform = 'translateY(' + -v + 'em)';
+        col[i] = v;
+        return;
       }
+      col[i] = v;
+      s.style.transition = 'transform .22s cubic-bezier(.45,0,.6,1)';
+      s.style.transform = 'translateY(-10em)';
+      busy[i] = setTimeout(function () {
+        s.style.transition = 'none';
+        s.style.transform = 'translateY(0)';
+        void s.offsetHeight;
+        s.style.transition = '';
+        if (v) s.style.transform = 'translateY(' + -v + 'em)';
+      }, 225);
+    }
+    function count(v) {
+      roll(0, Math.floor(v / 100));
+      roll(1, Math.floor(v / 10) % 10);
+      roll(2, v % 10);
     }
 
-    function activate(el) {
-      if (el === current) return;
-      current = el;
-      /* a class, not aria-current: the page's own link already carries
-         aria-current="page", and a second one would be announced twice */
-      links.forEach(function (a) { a.classList.remove('is-here'); });
-      if (el) el.classList.add('is-here');
-      place(el);
+    var t0 = performance.now();
+    var minDur = reduced ? 300 : (quick ? 1100 : 2700);
+    var shown = 0, lastVal = -1, lastAt = 0, counting = true;
+
+    function loop(t) {
+      if (!counting) return;
+      var k = Math.min(1, (t - t0) / minDur);
+      var target = Math.min(k * k * (3 - 2 * k), cap());
+      shown += (target - shown) * (reduced ? 1 : 0.14);
+      if (target >= 1 && shown > 0.996) shown = 1;
+      fill.style.strokeDashoffset = (128 * (1 - shown)).toFixed(2);
+      var v = Math.floor(shown * 100);
+      if (v !== lastVal && (t - lastAt > 250 || v === 100)) { count(v); lastVal = v; lastAt = t; }
+      if (lastVal === 100) {
+        counting = false;
+        setTimeout(fold, reduced ? 0 : (quick ? 260 : 420));
+        return;
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    /* ── The ending: the full bar folds into "hi", the screen floods
+       ultramarine with "hi" in white, then "hi" becomes a window and zooms
+       toward the visitor until they pass through its "i" onto the page. */
+
+    function size() {
+      var r = loader.getBoundingClientRect();
+      return { w: r.width || innerWidth, h: r.height || innerHeight };
+    }
+    var vp = size();
+    var S = vp.w < 600 ? 1.45 : 1.9;                 /* "hi" scale once folded */
+    var O = [27, 14];                                /* centre of the i's stem */
+    function setT(s, z, e) {
+      var x = vp.w / 2 + O[0] * s * (1 - e), y = vp.h / 2 + O[1] * s * (1 - e);
+      var tf = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + (s * z).toFixed(4) + ') translate(' + -O[0] + 'px,' + -O[1] + 'px)';
+      mark.style.transform = tf;
+      hole.style.transform = tf;
+    }
+    var hole = loader.querySelector('.ld-hole');
+    var word = loader.querySelector('.ld-word');
+    /* h stem, h shoulder, i stem, i dot: four strokes lying end to end as the bar */
+    var polys = ['s', 'h', 'i', 'd'].map(function (k) { return document.getElementById('ld-p-' + k); });
+    var FROM = [[[-64, 0], [-38, 0]], [[-38, 0], [-7, 0], [24, 0]], [[24, 0], [52, 0]], [[52, 0], [64, 0]]];
+    var TO = [[[-27, -34], [-27, 34]], [[-27, -6], [7, -6], [7, 34]], [[27, -6], [27, 34]], [[27, -26], [27, -16]]];
+    var LAG = [0, 0.06, 0.12, 0.18];
+    setT(1, 1, 0);
+    addEventListener('resize', function () { if (counting) { vp = size(); setT(1, 1, 0); } }, { passive: true });
+
+    function fold() {
+      try { sessionStorage.setItem('wr-seen', '1'); } catch (e) {}
+      if (reduced) { fadeOut(); return; }
+      vp = size();
+      loader.classList.add('is-done');
+      track.style.opacity = '0';
+      fill.style.opacity = '0';
+      word.style.opacity = '1';
+      var start = performance.now(), D = quick ? 460 : 700;
+      (function tick(t) {
+        var k = Math.min(1, (t - start) / D);
+        polys.forEach(function (pl, n) {
+          var e = easeInOut(Math.min(1, Math.max(0, (k - LAG[n]) / (1 - LAG[n]))));
+          pl.setAttribute('points', FROM[n].map(function (p, i) {
+            var q = TO[n][i];
+            return (p[0] + (q[0] - p[0]) * e).toFixed(2) + ',' + (p[1] + (q[1] - p[1]) * e).toFixed(2);
+          }).join(' '));
+        });
+        setT(1 + (S - 1) * easeInOut(k), 1, 0);
+        if (k < 1) requestAnimationFrame(tick);
+        else setTimeout(flood, quick ? 60 : 160);
+      })(start);
     }
 
-    function pick() {
-      var header = document.querySelector('.masthead');
-      var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-      /* A reading line a quarter down the screen, not the header's edge.
-         Waiting for a heading to slide under the header means the underline
-         moves long after you have plainly arrived in the next section. */
-      var edge = headerBottom + innerHeight * 0.25;
-      var found = null;
-      tracked.forEach(function (sec, i) {
-        if (sec && sec.getBoundingClientRect().top <= edge) found = links[i];
-      });
-      /* the last section wins once the page bottoms out */
-      if (scrollY + innerHeight >= document.body.scrollHeight - 4) {
-        for (var i = tracked.length - 1; i >= 0; i--) {
-          if (tracked[i]) { found = links[i]; break; }
+    function flood() {
+      loader.classList.add('is-flood');
+      setTimeout(zoom, quick ? 320 : 520);
+    }
+
+    function zoom() {
+      loader.classList.add('is-zoom');
+      word.style.opacity = '0';
+      root.classList.remove('is-loading');
+      drop(false);
+      setTimeout(function () { if (stage) stage.classList.remove('is-waiting'); }, 380);
+      /* big enough that the i's stem alone is wider than the screen */
+      var Z = 1.7 * Math.max(vp.w, vp.h) / (10 * S);
+      var start = performance.now(), PRE = quick ? 120 : 180, D = quick ? 720 : 980;
+      (function tick(t) {
+        var el = t - start;
+        if (el < PRE) {
+          setT(S, 1 - 0.1 * Math.sin((el / PRE) * Math.PI / 2), 0);   /* a small breath in */
+          requestAnimationFrame(tick);
+          return;
         }
-      }
-      activate(found || resting);
+        var k = Math.min(1, (el - PRE) / D);
+        setT(S, 0.9 + (Z - 0.9) * k * k * k, easeInOut(Math.min(1, k * 1.5)));
+        if (k < 1) requestAnimationFrame(tick);
+        else done();
+      })(start);
     }
 
-    /* pick() is four rect reads. Calling it straight from the scroll event
-       is cheaper than the bookkeeping to defer it, and it cannot be skipped
-       by a frame callback that never arrives. */
-    addEventListener('scroll', pick, { passive: true });
-
-    /* answer a nav click at once rather than waiting out the smooth scroll */
-    links.forEach(function (a) {
-      var h = a.getAttribute('href') || '';
-      if (h.charAt(0) === '#' && h.length > 1) {
-        a.addEventListener('click', function () { activate(a); });
-      }
-    });
-    addEventListener('resize', function () { current = null; pick(); }, { passive: true });
-    /* the face may still be swapping when we first measure */
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { current = null; pick(); });
+    function fadeOut() {
+      root.classList.remove('is-loading');
+      drop();
+      loader.style.transition = 'opacity .3s ease';
+      loader.style.opacity = '0';
+      setTimeout(done, 320);
     }
-    pick();
+
+    function done() { if (loader.parentNode) loader.parentNode.removeChild(loader); }
   })();
 
-  /* ── Live frames ───────────────────────────────────────────────────
-     Only the work page has these; everything below no-ops elsewhere. */
-
-  var stages = Array.prototype.slice.call(document.querySelectorAll('.stage'));
-  if (!stages.length) return;
-
-  /* Scale each live frame to its container, so the site inside renders at a
-     real viewport width and is merely shrunk to fit. */
-  function fit(stage) {
-    var iframe = stage.querySelector('iframe');
-    if (!iframe) return;
-    var w = parseInt(stage.dataset.w, 10);
-    iframe.style.transform = 'scale(' + (stage.clientWidth / w) + ')';
+  function drop(showCopy) {
+    if (stage && showCopy !== false) stage.classList.remove('is-waiting');
+    if (!hero || !hero.ok) return;
+    if (gates.scene) hero.drop();
+    else hero.ready.then(function () { if (hero) hero.drop(); });
   }
 
-  function mount(stage) {
-    if (stage.dataset.mounted) return;
-    /* A stage hidden by a media query has no width to scale into. Leave it
-       alone, so a phone never downloads a frame it was never going to show. */
-    if (!stage.clientWidth) return;
-    stage.dataset.mounted = '1';
-
-    var iframe = document.createElement('iframe');
-    iframe.src = stage.dataset.src;
-    iframe.setAttribute('tabindex', '-1');
-    iframe.setAttribute('aria-hidden', 'true');
-    iframe.setAttribute('scrolling', 'no');
-    iframe.setAttribute('referrerpolicy', 'no-referrer');
-    iframe.title = stage.dataset.src;
-
-    /* A timer may say "slow", but only the iframe itself can say "done".
-       Letting a timeout settle the outcome meant a site that loaded a
-       second late was marked failed and then never revealed when it
-       actually arrived — loaded, and invisible behind the error. */
-    var shown = false;
-    function note(text) {
-      var span = stage.querySelector('.stage-note span');
-      if (span && !shown) span.textContent = text;
-    }
-    function live() {
-      if (shown) return;
-      shown = true;
-      stage.classList.add('is-live');
-      fit(stage);
-    }
-
-    iframe.addEventListener('load', live);
-    iframe.addEventListener('error', function () {
-      note('Preview needs a connection. Tap to open it directly.');
-    });
-    /* these only change the wording; load can still win at any point */
-    setTimeout(function () { note('Still loading…'); }, 6000);
-    setTimeout(function () { note('Taking a while. Tap to open it directly.'); }, 25000);
-
-    stage.querySelector('.frame-wrap').appendChild(iframe);
-    fit(stage);
-  }
+  /* ── Reveals ───────────────────────────────────────────────────────
+     Each block enters once, the first time it comes into view. Without
+     an observer everything is simply shown. */
 
   var risers = Array.prototype.slice.call(document.querySelectorAll('.rise'));
-
-  function reveal(el) {
-    el.classList.add('in');
-    Array.prototype.forEach.call(el.querySelectorAll('.stage'), mount);
-  }
-
-  /* One authored moment: a project rises into place and its live frames
-     mount at the same instant, so the page fills in as you reach it. */
-  if ('IntersectionObserver' in window) {
+  Array.prototype.forEach.call(document.querySelectorAll('.caps'), function (list) {
+    Array.prototype.forEach.call(list.querySelectorAll('.rise'), function (el, i) {
+      el.style.transitionDelay = (i * 70) + 'ms';
+    });
+  });
+  if ('IntersectionObserver' in window && !reduced) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        reveal(e.target);
+        e.target.classList.add('in');
         io.unobserve(e.target);
       });
-    }, { rootMargin: '200px 0px' });
-
+    }, { rootMargin: '0px 0px -8% 0px' });
     risers.forEach(function (el) { io.observe(el); });
-  }
-
-  /* Safety net. The reveal is a nicety; the work is the point. If the
-     observer never reports (a hidden tab that never composites, a
-     background render, an engine that disagrees) show everything and
-     load the frames anyway. Nothing here may leave the work invisible. */
-  function revealAll() { risers.forEach(reveal); }
-  if (!('IntersectionObserver' in window)) revealAll();
-  else setTimeout(revealAll, 1600);
-  addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible') revealAll();
-  });
-
-  function refresh(stage) {
-    var owner = stage.closest('.rise');
-    /* crossing the breakpoint can reveal a stage that was hidden */
-    if (!stage.dataset.mounted && owner && owner.classList.contains('in')) mount(stage);
-    fit(stage);
-  }
-
-  /* Watch the box, not the window. The frame's scale depends on the stage's
-     width, and that can change without a window resize — a font landing, a
-     scrollbar appearing, the breakpoint being crossed. A stale scale leaves
-     the preview the wrong size with no event to correct it. */
-  if ('ResizeObserver' in window) {
-    var ro = new ResizeObserver(function (entries) {
-      entries.forEach(function (e) { refresh(e.target); });
-    });
-    stages.forEach(function (s) { ro.observe(s); });
   } else {
-    var t;
-    addEventListener('resize', function () {
-      clearTimeout(t);
-      t = setTimeout(function () { stages.forEach(refresh); }, 120);
-    }, { passive: true });
+    risers.forEach(function (el) { el.classList.add('in'); });
   }
+
+  /* ── Work trays: a "Visit site" chip that follows the mouse ───────── */
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tray'), function (tray) {
+    tray.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = tray.getBoundingClientRect();
+      tray.style.setProperty('--cx', (e.clientX - r.left) + 'px');
+      tray.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+      tray.classList.add('is-hover');
+    });
+    tray.addEventListener('pointerleave', function () { tray.classList.remove('is-hover'); });
+  });
 })();

@@ -2,122 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')r.dataset.theme=t}catch(e){}r.className+=' js';
-/* pagereveal fires before the first frame of a cross-page transition, so the
-   direction has to be decided here rather than in a script at end of body */
-addEventListener('pagereveal',function(e){if(!e.viewTransition)return;
-r.dataset.vt=location.pathname.indexOf('about')>-1?'forward':'back';
-e.viewTransition.finished.then(function(){delete r.dataset.vt})})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className+=' js'</script>
 <title>About Wildan Rahman</title>
-<meta name="description" content="General Affairs Manager at PT. Castle Indo Grup, the company behind Playcastle Studio. A data science background, six years in games, and website building as a side job.">
-<meta name="theme-color" content="#FCFCFA">
+<meta name="description" content="General Affairs Manager at the company behind Playcastle Studio, with a background in UI design and data science. Building websites is my side job.">
+<meta name="theme-color" content="#F2F3F7">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="About Wildan Rahman">
-<meta property="og:description" content="General Affairs Manager at PT. Castle Indo Grup, the company behind Playcastle Studio. A data science background, and website building as a side job.">
-<meta property="og:locale" content="en_ID">
+<meta property="og:description" content="UI design and data science background. Building websites is my side job.">
 <meta property="og:url" content="https://wildanrahman.github.io/about.html">
 <meta property="og:image" content="https://wildanrahman.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FCFCFA'/%3E%3Cpath d='M5 9h4l2.6 11L14 9h4l2.4 11L23 9h4l-4 15h-5l-2-9-2 9H9L5 9z' fill='%23111110'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F2F3F7'/%3E%3Cpath d='M5 9h4l2.6 11L14 9h4l2.4 11L23 9h4l-4 15h-5l-2-9-2 9H9L5 9z' fill='%230E0F13'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="shell masthead">
+<header class="masthead">
   <a class="wordmark" href="index.html">Wildan Rahman</a>
-  <nav class="mast-nav">
+  <p class="mast-line">Freelance website builder in Indonesia.<br>Design and build, start to finish.</p>
+  <nav class="mast-nav" aria-label="Main">
+    <a href="index.html#work">Work</a>
     <a href="about.html" aria-current="page">About</a>
-    <a class="nav-cta" href="https://wa.me/6285111503113">Message me</a>
-    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
-      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.6M12 19.4V21M3 12h1.6M19.4 12H21M5.9 5.9 7 7M17 17l1.1 1.1M18.1 5.9 17 7M7 17l-1.1 1.1"/></svg>
-    </button>
+    <a class="pill pill-ink" href="https://wa.me/6285111503113"><span class="dot" aria-hidden="true"></span>Let’s talk</a>
   </nav>
 </header>
 
 <main id="top">
 
-  <section class="shell hero hero-about">
-    <h1>About me</h1>
-    <p class="lede">I run the day to day at a game studio in Indonesia. I came up through UI design and data science. Building websites is my side job, and the part I enjoy most.</p>
-    <p class="name-note">Full name Wildan Miftakhurahman. Everyone calls me Wildan Rahman.</p>
+  <section class="hero">
+    <div class="about-hero">
+      <h1>About me</h1>
+      <p class="lede">I run the day to day at a game studio in Indonesia. I came up through UI design and data science. Building websites is my side job, and the part I enjoy most.</p>
+      <p class="name-note">Full name Wildan Miftakhurahman. Everyone calls me Wildan Rahman.</p>
+    </div>
   </section>
 
-  <hr class="rule">
-
-  <section class="shell sec">
-    <div class="sec-head"><h2>The day job</h2></div>
-
-    <p class="prose">I'm the General Affairs Manager at PT. Castle Indo Grup, the company behind Playcastle Studio. My week is mostly clients and money: sitting down with the publishers and clients we work with, making sure what was agreed is what actually gets delivered, and keeping an eye on cash flow so the studio can keep making things.</p>
-
-    <ul class="facts">
-      <li><span class="k">Role</span><span class="v">General Affairs Manager</span></li>
-      <li><span class="k">Company</span><span class="v">PT. Castle Indo Grup, the company behind Playcastle Studio</span></li>
-      <li><span class="k">Since</span><span class="v">January 2023</span></li>
-      <li><span class="k">At the company</span><span class="v">Six years, starting August 2020</span></li>
-      <li><span class="k">Based in</span><span class="v">Jember, East Java</span></li>
-      <li><span class="k">How we work</span><span class="v">Remote</span></li>
-    </ul>
+  <section class="shell about-sec">
+    <h2>The day job</h2>
+    <div class="about-body rise">
+      <p class="prose">I’m the General Affairs Manager at PT. Castle Indo Grup, the company behind Playcastle Studio. My week is mostly clients and money: sitting down with the publishers and clients we work with, making sure what was agreed is what actually gets delivered, and keeping an eye on cash flow so the studio can keep making things.</p>
+      <ul class="facts">
+        <li><span class="k">Role</span><span class="v">General Affairs Manager</span></li>
+        <li><span class="k">Company</span><span class="v">PT. Castle Indo Grup, the company behind Playcastle Studio</span></li>
+        <li><span class="k">Since</span><span class="v">January 2023</span></li>
+        <li><span class="k">At the company</span><span class="v">Six years, starting August 2020</span></li>
+        <li><span class="k">Based in</span><span class="v">Jember, East Java</span></li>
+        <li><span class="k">How we work</span><span class="v">Remote</span></li>
+      </ul>
+    </div>
   </section>
 
-  <section class="shell sec">
-    <div class="sec-head"><h2>The data side</h2></div>
-    <p class="prose">My background is data science, and it's still how I think. Statistical analysis and cash flow are part of the day job, not a hobby on the side. It mostly shows up as a habit: when there's a decision to make, I'd rather look at the numbers than guess.</p>
+  <section class="shell about-sec">
+    <h2>The data side</h2>
+    <div class="about-body rise">
+      <p class="prose">My background is data science, and it’s still how I think. Statistical analysis and cash flow are part of the day job, not a hobby on the side. It mostly shows up as a habit: when there’s a decision to make, I’d rather look at the numbers than guess.</p>
+    </div>
   </section>
 
-  <section class="shell sec">
-    <div class="sec-head"><h2>Why I build websites</h2></div>
-
-    <p class="prose">It's a side job. I spent two and a half years designing interfaces, and I spend my working week explaining what a company does to the people who need to understand it. A website is the same problem: someone lands on a page knowing nothing, and has to leave knowing what you do and why it's worth their time.</p>
-
-    <ul class="caps">
-      <li>
-        <h3>I've done it for real companies</h3>
-        <p>Both sites on my work page are live and running a business, not practice pieces.</p>
-      </li>
-      <li>
-        <h3>I take on a few at a time</h3>
-        <p>It's a side job, so I'd rather do a small number properly than take everything and rush it.</p>
-      </li>
-      <li>
-        <h3>I'll tell you if I'm not the right fit</h3>
-        <p>If your project needs something I can't give it, I'd rather say so at the start than halfway through.</p>
-      </li>
-    </ul>
-
-    <a class="project-link" href="index.html#work">
-      See the two sites I've built
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
-    </a>
+  <section class="shell about-sec">
+    <h2>Why I build websites</h2>
+    <div class="about-body rise">
+      <p class="prose">It’s a side job. I spent two and a half years designing interfaces, and I spend my working week explaining what a company does to the people who need to understand it. A website is the same problem: someone lands on a page knowing nothing, and has to leave knowing what you do and why it’s worth their time.</p>
+      <ul class="caps">
+        <li>
+          <h3>I’ve done it for real companies</h3>
+          <p>Both sites on my work page are live and running a business, not practice pieces.</p>
+        </li>
+        <li>
+          <h3>I take on a few at a time</h3>
+          <p>It’s a side job, so I’d rather do a small number properly than take everything and rush it.</p>
+        </li>
+        <li>
+          <h3>I’ll tell you if I’m not the right fit</h3>
+          <p>If your project needs something I can't give it, I’d rather say so at the start than halfway through.</p>
+        </li>
+      </ul>
+      <div>
+        <a class="pill pill-line" href="index.html#work">See the two sites I’ve built
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
   </section>
 
-  <section class="shell contact" id="contact">
-    <h2>Where to find me</h2>
-    <p class="lede">All of these reach me directly. WhatsApp is the fastest if you want an answer the same day.</p>
+  <section class="shell contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Where to find me</h2>
+    <p class="contact-lede">All of these reach me directly. WhatsApp is the fastest if you want an answer the same day.</p>
 
     <div class="channels">
       <a href="https://wa.me/6285111503113">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M9 9.3c.3-.8.6-.8.9-.8h.6c.2 0 .5 0 .7.5l.7 1.7c.1.3 0 .5-.1.7l-.4.5c-.2.2-.3.4-.1.7a6 6 0 0 0 2.7 2.3c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5a2 2 0 0 1-1.4 1.8c-.6.2-1.4.2-3.5-.7a9.3 9.3 0 0 1-4-4c-.8-1.7-.6-2.6-.4-3.1Z" fill="currentColor" stroke="none"/></svg>
-        <span class="ch-label">+62 851-1150-3113</span>
-        <svg class="ch-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+        <span class="ch-k">WhatsApp</span>
+        <span class="ch-v">+62 851-1150-3113</span>
+        <svg class="ch-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
       </a>
       <a href="mailto:wildanipa1@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.6 6.6 7.5 5.6c.5.4 1.3.4 1.8 0l7.5-5.6"/></svg>
-        <span class="ch-label">wildanipa1@gmail.com</span>
-        <svg class="ch-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+        <span class="ch-k">Email</span>
+        <span class="ch-v">wildanipa1@gmail.com</span>
+        <svg class="ch-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
       </a>
       <a href="https://www.linkedin.com/in/wildanrahman/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5V16"/><path d="M8 7.6v.1"/><path d="M11.8 16v-3.2a2 2 0 0 1 4 0V16"/><path d="M11.8 10.5V16"/></svg>
-        <span class="ch-label">linkedin.com/in/wildanrahman</span>
-        <svg class="ch-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+        <span class="ch-k">LinkedIn</span>
+        <span class="ch-v">linkedin.com/in/wildanrahman</span>
+        <svg class="ch-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
       </a>
     </div>
   </section>
 
-  <div class="shell colophon">
+  <footer class="shell colophon">
     <span>Wildan Rahman, freelance website builder in Indonesia</span>
-  </div>
+    <a href="#top">Back to top</a>
+  </footer>
 </main>
 
 <nav class="dock" aria-label="Contact">
